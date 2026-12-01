@@ -1,0 +1,21 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;background:transparent;color:#2b3a47;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding-top:6px}
+.clock{display:flex;align-items:center;gap:5px}
+.d{background:#355f7e;color:#fff;font-weight:700;font-size:32px;line-height:1;padding:9px 8px;border-radius:8px;min-width:52px;text-align:center;font-variant-numeric:tabular-nums}
+.c{font-weight:700;font-size:26px;color:#355f7e}
+.ap{font-size:12px;font-weight:700;color:#355f7e;margin-left:2px;align-self:flex-end;padding-bottom:5px}
+.date{font-size:13px;font-weight:600;margin-top:8px;text-align:center}
+</style></head><body>
+<div class="clock"><div class="d" id="h">--</div><div class="c">:</div><div class="d" id="m">--</div><div class="ap" id="ap"></div></div>
+<div class="date" id="date"></div>
+<script>
+function t(){var n=new Date(),h=n.getHours(),m=n.getMinutes();
+document.getElementById("h").textContent=(h%12||12);
+document.getElementById("m").textContent=(m<10?"0":"")+m;
+document.getElementById("ap").textContent=h>=12?"PM":"AM";
+document.getElementById("date").textContent=n.toLocaleDateString(undefined,{weekday:"long",month:"long",day:"numeric",year:"numeric"});}
+t();setInterval(t,15000);
+</script></body></html>
